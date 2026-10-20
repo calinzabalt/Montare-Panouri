@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white">
             Politică de Confidențialitate (GDPR)
           </h1>
-          <p className="text-xs text-slate-400">Ultima actualizare: 15 august 2026</p>
+          <p className="text-xs text-slate-400">Ultima actualizare: 20 octombrie 2026</p>
         </div>
 
         <div className="space-y-8 text-sm leading-relaxed">
@@ -118,9 +118,10 @@ export default function PrivacyPolicyPage() {
                 apărarea unor drepturi în justiție) — temei: Art. 6(1)(c) GDPR.
               </li>
               <li>
-                <strong className="text-white">Analiză de trafic (Google Analytics 4)</strong> — temei: Art. 6(1)(a)
-                GDPR (consimțământ). Scriptul și cookie-urile Google se activează doar după ce alegeți „Accept”
-                în banner. Puteți refuza sau retrage acordul oricând din footer („Setări cookie”).
+                <strong className="text-white">Analiză de trafic (Google Analytics 4) și măsurarea cererilor din reclame (Google Ads)</strong> —
+                temei: Art. 6(1)(a) GDPR (consimțământ). Scriptul și cookie-urile Google se activează doar după
+                ce alegeți „Accept” în banner. Cererea de ofertă este numărată doar după trimiterea cu succes a
+                formularului. Puteți refuza sau retrage acordul oricând din footer („Setări cookie”).
               </li>
               <li>
                 <strong className="text-white">Securitatea și funcționarea site-ului</strong> — temei: Art. 6(1)(f)
@@ -145,8 +146,8 @@ export default function PrivacyPolicyPage() {
               </li>
               <li>furnizorul de găzduire și mentenanță tehnică a site-ului;</li>
               <li>
-                Google Ireland Limited / Google LLC, pentru Google Analytics 4, doar dacă ați acceptat
-                cookie-urile de analiză;
+                Google Ireland Limited / Google LLC, pentru Google Analytics 4 și măsurarea conversiilor
+                Google Ads, doar dacă ați acceptat cookie-urile;
               </li>
               <li>
                 autorități publice, instanțe sau organe de control, atunci când există o obligație legală.
@@ -313,8 +314,8 @@ export default function PrivacyPolicyPage() {
               <Link href="/politica-cookies" className="text-emerald-400 hover:underline">
                 Politica de cookie-uri
               </Link>
-              . Folosim Google Analytics 4 (G-47SVNCRJC8) doar după consimțământul din bannerul de cookie-uri.
-              Nu folosim cookie-uri de publicitate sau remarketing.
+              . Folosim Google Analytics 4 (G-47SVNCRJC8) și măsurarea cererilor din Google Ads
+              (AW-18003488955) doar după consimțământul din bannerul de cookie-uri. Nu folosim remarketing.
             </p>
           </section>
 

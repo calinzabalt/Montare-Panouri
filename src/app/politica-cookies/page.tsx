@@ -17,7 +17,7 @@ export default function CookiePolicyPage() {
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white">
             Politică de Cookie-uri
           </h1>
-          <p className="text-xs text-slate-400">Ultima actualizare: 15 august 2026</p>
+          <p className="text-xs text-slate-400">Ultima actualizare: 20 octombrie 2026</p>
         </div>
 
         <div className="space-y-8 text-sm leading-relaxed">
@@ -60,9 +60,9 @@ export default function CookiePolicyPage() {
                 necesitate tehnică).
               </li>
               <li>
-                <strong className="text-white">Cookie-uri de analiză, marketing sau social media</strong> —
-                necesită consimțământ prealabil. Folosim Google Analytics 4 doar după ce apăsați „Accept”
-                în banner.
+                <strong className="text-white">Cookie-uri de analiză și măsurare a reclamelor</strong> —
+                necesită consimțământ prealabil. Folosim Google Analytics 4 și măsurarea cererilor din
+                Google Ads doar după ce apăsați „Accept” în banner.
               </li>
             </ul>
           </section>
@@ -96,8 +96,15 @@ export default function CookiePolicyPage() {
               (<code className="text-emerald-400">anonymize_ip</code>). Google poate transfera date în afara SEE,
               cu garanțiile prevăzute în politica Google.
             </p>
+            <h3 className="text-base font-semibold text-white pt-2">4.3. Măsurarea cererilor din reclame — Google Ads</h3>
             <p>
-              Nu folosim cookie-uri de publicitate, remarketing sau pixeli social media (Meta, TikTok, Hotjar).
+              Serviciu: Google Ads, ID <strong className="text-white">AW-18003488955</strong>, prin același
+              script Google ca Analytics. Temei: consimțământ (Art. 6(1)(a) GDPR).
+            </p>
+            <p>
+              Scop: numărarea cererilor de ofertă trimise cu succes, ca să vedem care reclame aduc clienți.
+              Evenimentul pornește doar după trimiterea formularului și doar dacă ați apăsat „Accept”.
+              Nu folosim remarketing și nu folosim pixeli Meta, TikTok sau Hotjar.
             </p>
           </section>
 

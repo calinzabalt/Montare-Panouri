@@ -1,6 +1,22 @@
 import type { ContactPayload } from "@/lib/contact-types";
+import { readConsent } from "@/lib/cookie-consent";
 
 type SubmitResult = { ok: true } | { ok: false; error: string };
+
+const LEAD_FORM_EVENT = "manual_event_SUBMIT_LEAD_FORM";
+
+function trackLeadFormConversion(): void {
+  if (typeof window === "undefined") return;
+  if (readConsent()?.analytics !== true) return;
+
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag === "function") {
+    window.gtag("event", LEAD_FORM_EVENT);
+    return;
+  }
+
+  window.dataLayer.push(["event", LEAD_FORM_EVENT]);
+}
 
 export async function submitContact(
   payload: ContactPayload
@@ -23,6 +39,7 @@ export async function submitContact(
       };
     }
 
+    trackLeadFormConversion();
     return { ok: true };
   } catch {
     return {
