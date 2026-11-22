@@ -181,7 +181,7 @@ export default function StepQuoteForm() {
             <h3 className="text-xl font-bold text-white">3. Doriți și baterii / banc de stocare?</h3>
             <div className="space-y-3">
               {[
-                "Da, doresc baterii / banc de stocare (autonomie &amp; backup)",
+                "Da, doresc baterii / banc de stocare (autonomie & backup)",
                 "Nu, doresc doar montaj panouri solare",
                 "Doresc recomandare tehnică",
               ].map((opt) => {
