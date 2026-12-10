@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/seo";
 import ServicesSection from "@/components/sections/ServicesSection";
 import WhyUsSection from "@/components/sections/WhyUsSection";
 import QuoteFormSection from "@/components/sections/QuoteFormSection";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     description:
       "Montaj panouri solare, baterii / bancuri de stocare și verificări tehnice pe teren.",
     url: "/servicii",
+    images: [DEFAULT_SHARE_IMAGE],
   },
 };
 

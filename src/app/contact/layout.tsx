@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Contact Montaj Panouri Solare & Baterii",
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     description:
       "Telefonează sau scrie-ne pentru o ofertă de montaj panouri solare și stocare.",
     url: "/contact",
+    images: [DEFAULT_SHARE_IMAGE],
   },
 };
 

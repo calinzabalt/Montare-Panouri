@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/seo";
 import StepQuoteForm from "@/components/ui/StepQuoteForm";
 import WhyUsSection from "@/components/sections/WhyUsSection";
 import { ShieldCheck, CheckCircle2, PhoneCall } from "lucide-react";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     description:
       "Completează formularul și primești o estimare pentru montaj panouri solare și stocare.",
     url: "/cere-oferta",
+    images: [DEFAULT_SHARE_IMAGE],
   },
 };
 

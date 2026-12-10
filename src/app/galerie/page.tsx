@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, Sun, ShieldCheck } from "lucide-react";
 import GallerySection from "@/components/sections/GallerySection";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     description:
       "Exemple reale de pe teren: panouri pe acoperiș, invertoare și baterii / bancuri de stocare.",
     url: "/galerie",
+    images: [DEFAULT_SHARE_IMAGE],
   },
 };
 
