@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/seo";
 import BlogSection from "@/components/sections/BlogSection";
 import QuoteFormSection from "@/components/sections/QuoteFormSection";
 
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     description:
       "Sfaturi practice despre montaj panouri, baterii / bancuri de stocare și întreținere.",
     url: "/blog",
+    images: [DEFAULT_SHARE_IMAGE],
   },
 };
 

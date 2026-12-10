@@ -11,6 +11,7 @@ import ScrollToTop from "@/components/layout/ScrollToTop";
 import companyData from "@/data/company.json";
 import blogData from "@/data/blog.json";
 import servicesData from "@/data/services.json";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/seo";
 
 const inter = Inter({
   subsets: ["latin", "latin-ext"],
@@ -39,18 +40,11 @@ export const metadata: Metadata = {
     siteName: companyData.name,
     locale: "ro_RO",
     type: "website",
-    images: [
-      {
-        url: "/images/panouri-pe-acoperis-tila.jpg",
-        width: 1200,
-        height: 800,
-        alt: "Montaj panouri solare pe acoperiș",
-      },
-    ],
+    images: [DEFAULT_SHARE_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/images/panouri-pe-acoperis-tila.jpg"],
+    images: [DEFAULT_SHARE_IMAGE.url],
   },
   robots: {
     index: true,
