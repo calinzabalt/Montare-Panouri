@@ -118,12 +118,19 @@ npm run build && npx playwright install chromium && npm run test:e2e
 
 1. install, lint, typecheck, unit tests, production build
 2. Playwright on desktop and mobile against that build, with the HTML report uploaded as an artifact
+3. Lighthouse CI on four key pages (`lighthouserc.json`): SEO must score 100, accessibility and best practices at least 90, and layout shift below 0.1. Performance under 90 and LCP over 2.5 s only warn, because shared CI runners are noisier than real devices. Reports are kept as run artifacts and never uploaded publicly.
 
 CI needs no secrets, because everything that would talk to SMTP or Google is mocked.
 
 ## Deployment
 
-Any Node.js host that runs Next.js works. Set the variables from `.env.example` (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `MAIL_TO`) in the host's environment settings, then build with `npm run build` and serve with `npm start`. On Vercel, importing the repository and adding those variables is enough.
+The site is hosted on **Netlify**, which detects Next.js and runs it through its Next.js adapter: static pages are served from the CDN, and `/api/contact` runs as a serverless function.
+
+- **Build command:** `npm run build`. Netlify sets the publish directory itself, so the repo needs no `netlify.toml`.
+- **Environment variables:** set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` and `MAIL_TO` (see `.env.example`) under *Site configuration → Environment variables*. Never commit them.
+- **Branches:** pushes to `main` deploy to production. Pull requests get a deploy preview. A preview has the same SMTP variables unless they are scoped to production only, so scope them before testing forms on a preview.
+
+GitHub Actions only tests the code. Netlify does the deploying.
 
 ---
 

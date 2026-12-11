@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Test output
     "playwright-report/**",
+    "lhci-report/**",
+    ".lighthouseci/**",
     "test-results/**",
     "coverage/**",
   ]),
