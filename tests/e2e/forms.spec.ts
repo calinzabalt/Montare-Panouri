@@ -92,6 +92,23 @@ test.describe("Extended quote form section", () => {
     });
   });
 
+  test("sends exactly what the untouched dropdowns show", async ({ page, leadApi }) => {
+    await gotoReady(page, "/");
+    const shown = async (id: string) => page.locator(`#${id}`).evaluate((el: HTMLSelectElement) => el.value);
+    const expected = {
+      county: await shown("quote-county"),
+      propertyType: await shown("quote-property"),
+      roofType: await shown("quote-roof"),
+      batteryOption: await shown("quote-battery"),
+      monthlyBill: await shown("quote-bill"),
+    };
+    await page.locator("#quote-name").fill("Ion");
+    await page.locator("#quote-phone").fill("0743");
+    await page.getByRole("button", { name: "Trimite cererea pentru estimare" }).click();
+    await expect(page.getByRole("heading", { name: "Solicitare Trimisă cu Succes!" })).toBeVisible();
+    expect(leadApi.requests[0]).toMatchObject(expected);
+  });
+
   test("requires name and phone", async ({ page, leadApi }) => {
     await gotoReady(page, "/");
     await page.getByRole("button", { name: "Trimite cererea pentru estimare" }).click();
@@ -235,6 +252,27 @@ test.describe("5-step quote form (/cere-oferta)", () => {
         notes: "",
       },
     ]);
+  });
+
+  test("every choice step starts with one visible selection, and that is what gets sent", async ({ page, leadApi }) => {
+    await gotoReady(page, "/cere-oferta");
+    const selected = page.locator("form button.border-emerald-500");
+    const picked: string[] = [];
+    for (let step = 1; step <= 4; step++) {
+      await expect(page.getByText(`Pasul ${step} din 5`)).toBeVisible();
+      await expect(selected).toHaveCount(1);
+      picked.push((await selected.innerText()).trim());
+      await page.getByRole("button", { name: "Pasul Următor" }).click();
+    }
+    await page.locator("#step-name").fill("Ion");
+    await page.locator("#step-phone").fill("0743");
+    await page.getByRole("button", { name: "Trimite pentru estimare" }).click();
+    await expect(page.getByRole("heading", { name: "Solicitare Înregistrată!" })).toBeVisible();
+
+    const sent = leadApi.requests[0];
+    expect(picked[0]).toBe("Casă / Vilă Rezidențială"); // label differs from value "Casă / Vilă"
+    expect(sent.propertyType).toBe("Casă / Vilă");
+    expect([sent.roofType, sent.batteryOption, sent.monthlyBill]).toEqual(picked.slice(1));
   });
 
   test("shows the server error on the last step", async ({ page, leadApi }) => {

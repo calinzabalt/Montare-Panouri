@@ -23,7 +23,7 @@ export default function QuoteFormSection({
     propertyType: "Casă / Vilă",
     roofType: "Țiglă Ceramică / Metalică",
     batteryOption: "Da, vreau și baterii / banc de stocare",
-    monthlyBill: "500 - 1000 lei/lună",
+    monthlyBill: "Sub 300 lei/lună",
     notes: "",
   });
 

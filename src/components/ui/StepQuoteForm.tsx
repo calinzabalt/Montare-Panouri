@@ -24,8 +24,8 @@ export default function StepQuoteForm() {
   const [formData, setFormData] = useState({
     propertyType: "Casă / Vilă",
     roofType: "Țiglă Ceramică / Metalică",
-    wantBatteries: "Da, doresc stocare pe baterie / banc de stocare",
-    monthlyBill: "500 - 1000 lei / lună",
+    wantBatteries: "Da, doresc baterii / banc de stocare (autonomie & backup)",
+    monthlyBill: "Sub 300 lei / lună (Consum ~200 kWh)",
     name: "",
     phone: "",
     email: "",
