@@ -1,6 +1,6 @@
 # MontarePanouri.ro
 
-[![CI](https://github.com/calinzabalt/montarepanouri/actions/workflows/ci.yml/badge.svg)](https://github.com/calinzabalt/montarepanouri/actions/workflows/ci.yml)
+[![CI](https://github.com/calinzabalt/Montare-Panouri/actions/workflows/ci.yml/badge.svg)](https://github.com/calinzabalt/Montare-Panouri/actions/workflows/ci.yml)
 
 Lead-generation website for a solar panel and battery storage installer in western Romania. Live at **[montarepanouri.ro](https://montarepanouri.ro)**. I designed and built it in under 10 days.
 
