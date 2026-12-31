@@ -25,7 +25,7 @@ export default function StepQuoteForm() {
     propertyType: "Casă / Vilă",
     roofType: "Țiglă Ceramică / Metalică",
     wantBatteries: "Da, doresc baterii / banc de stocare (autonomie & backup)",
-    monthlyBill: "Sub 300 lei / lună (Consum ~200 kWh)",
+    monthlyBill: "",
     name: "",
     phone: "",
     email: "",
@@ -38,8 +38,20 @@ export default function StepQuoteForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const nextStep = () => setCurrentStep((prev) => Math.min(prev + 1, 5));
-  const prevStep = () => setCurrentStep((prev) => Math.max(prev - 1, 1));
+  const [billMissing, setBillMissing] = useState(false);
+
+  const nextStep = () => {
+    // The monthly bill has no default, so a skipped question isn't sent as an answer.
+    if (currentStep === 4 && !formData.monthlyBill) {
+      setBillMissing(true);
+      return;
+    }
+    setCurrentStep((prev) => Math.min(prev + 1, 5));
+  };
+  const prevStep = () => {
+    setBillMissing(false);
+    setCurrentStep((prev) => Math.max(prev - 1, 1));
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -238,6 +250,9 @@ export default function StepQuoteForm() {
                 );
               })}
             </div>
+            {billMissing && !formData.monthlyBill ? (
+              <p role="alert" className="text-sm text-red-400">Alegeți o variantă pentru a continua.</p>
+            ) : null}
           </div>
         )}
 

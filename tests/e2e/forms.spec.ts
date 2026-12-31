@@ -94,6 +94,7 @@ test.describe("Extended quote form section", () => {
 
   test("sends exactly what the untouched dropdowns show", async ({ page, leadApi }) => {
     await gotoReady(page, "/");
+    await page.locator("#quote-bill").selectOption("300 - 600 lei/lună"); // the only one without a default
     const shown = async (id: string) => page.locator(`#${id}`).evaluate((el: HTMLSelectElement) => el.value);
     const expected = {
       county: await shown("quote-county"),
@@ -116,8 +117,25 @@ test.describe("Extended quote form section", () => {
     expect(leadApi.requests).toHaveLength(0);
   });
 
+  test("starts with no monthly bill and requires one", async ({ page, leadApi }) => {
+    await gotoReady(page, "/");
+    await expect(page.locator("#quote-bill")).toHaveValue("");
+    await page.locator("#quote-name").fill("Ion");
+    await page.locator("#quote-phone").fill("0743");
+    const submit = page.getByRole("button", { name: "Trimite cererea pentru estimare" });
+    await submit.click();
+    expect((await validity(page, "#quote-bill")).valueMissing).toBe(true);
+    expect(leadApi.requests).toHaveLength(0);
+
+    await page.locator("#quote-bill").selectOption("Sub 300 lei/lună");
+    await submit.click();
+    await expect(page.getByRole("heading", { name: "Solicitare Trimisă cu Succes!" })).toBeVisible();
+    expect(leadApi.requests[0]).toMatchObject({ monthlyBill: "Sub 300 lei/lună" });
+  });
+
   test("is also rendered on service pages", async ({ page, leadApi }) => {
     await gotoReady(page, "/servicii/sisteme-de-stocare-si-baterii");
+    await page.locator("#quote-bill").selectOption("Sub 300 lei/lună");
     await page.locator("#quote-name").fill("Ion");
     await page.locator("#quote-phone").fill("0743");
     await page.getByRole("button", { name: "Trimite cererea pentru estimare" }).click();
@@ -254,12 +272,20 @@ test.describe("5-step quote form (/cere-oferta)", () => {
     ]);
   });
 
-  test("every choice step starts with one visible selection, and that is what gets sent", async ({ page, leadApi }) => {
+  test("preselected choices are visible, the bill must be chosen, and that is what gets sent", async ({ page, leadApi }) => {
     await gotoReady(page, "/cere-oferta");
     const selected = page.locator("form button.border-emerald-500");
     const picked: string[] = [];
     for (let step = 1; step <= 4; step++) {
       await expect(page.getByText(`Pasul ${step} din 5`)).toBeVisible();
+      if (step === 4) {
+        await expect(selected).toHaveCount(0);
+        await page.getByRole("button", { name: "Pasul Următor" }).click();
+        await expect(page.getByText("Alegeți o variantă pentru a continua.")).toBeVisible();
+        await expect(page.getByText("Pasul 4 din 5")).toBeVisible();
+        await page.getByRole("button", { name: "Sub 300 lei / lună (Consum ~200 kWh)" }).click();
+        await expect(page.getByText("Alegeți o variantă pentru a continua.")).toHaveCount(0);
+      }
       await expect(selected).toHaveCount(1);
       picked.push((await selected.innerText()).trim());
       await page.getByRole("button", { name: "Pasul Următor" }).click();
@@ -278,7 +304,10 @@ test.describe("5-step quote form (/cere-oferta)", () => {
   test("shows the server error on the last step", async ({ page, leadApi }) => {
     leadApi.respondWith({ status: 500, body: { ok: false, error: SERVER_ERROR } });
     await gotoReady(page, "/cere-oferta");
-    for (let i = 0; i < 4; i++) await page.getByRole("button", { name: "Pasul Următor" }).click();
+    const next = page.getByRole("button", { name: "Pasul Următor" });
+    for (let i = 0; i < 3; i++) await next.click();
+    await page.getByRole("button", { name: "Sub 300 lei / lună (Consum ~200 kWh)" }).click();
+    await next.click();
     await page.locator("#step-name").fill("Ion");
     await page.locator("#step-phone").fill("0743");
     await page.getByRole("button", { name: "Trimite pentru estimare" }).click();
