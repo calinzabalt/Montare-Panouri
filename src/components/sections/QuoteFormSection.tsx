@@ -23,7 +23,7 @@ export default function QuoteFormSection({
     propertyType: "Casă / Vilă",
     roofType: "Țiglă Ceramică / Metalică",
     batteryOption: "Da, vreau și baterii / banc de stocare",
-    monthlyBill: "500 - 1000 lei/lună",
+    monthlyBill: "",
     notes: "",
   });
 
@@ -198,14 +198,16 @@ export default function QuoteFormSection({
 
                 <div>
                   <label htmlFor="quote-bill" className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
-                    Consum Lunar Mediu
+                    Consum Lunar Mediu *
                   </label>
                   <select
                     id="quote-bill"
+                    required
                     value={formData.monthlyBill}
                     onChange={(e) => setFormData({ ...formData, monthlyBill: e.target.value })}
                     className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white text-sm focus:outline-none focus:border-emerald-500"
                   >
+                    <option value="" disabled>Alege...</option>
                     <option value="Sub 300 lei/lună">Sub 300 lei/lună</option>
                     <option value="300 - 600 lei/lună">300 - 600 lei/lună</option>
                     <option value="600 - 1200 lei/lună">600 - 1200 lei/lună</option>

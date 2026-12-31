@@ -1,25 +1,41 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { readConsent, writeConsent } from "@/lib/cookie-consent";
+import { CONSENT_EVENT, readConsent, writeConsent } from "@/lib/cookie-consent";
+
+function subscribeToConsent(onChange: () => void) {
+  window.addEventListener(CONSENT_EVENT, onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener(CONSENT_EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+const needsConsentOnClient = () => readConsent() === null;
+// Hidden during SSR and hydration; shown on the client once we know no choice is stored.
+const needsConsentOnServer = () => false;
 
 export default function CookieBanner() {
-  const [visible, setVisible] = useState(false);
+  const needsConsent = useSyncExternalStore(
+    subscribeToConsent,
+    needsConsentOnClient,
+    needsConsentOnServer
+  );
+  const [reopened, setReopened] = useState(false);
 
   useEffect(() => {
-    setVisible(readConsent() === null);
-
-    const reopen = () => setVisible(true);
+    const reopen = () => setReopened(true);
     window.addEventListener("mp-open-cookie-settings", reopen);
     return () => window.removeEventListener("mp-open-cookie-settings", reopen);
   }, []);
 
-  if (!visible) return null;
+  if (!needsConsent && !reopened) return null;
 
   const choose = (analytics: boolean) => {
     writeConsent({ analytics });
-    setVisible(false);
+    setReopened(false);
     if (!analytics && typeof window.gtag === "function") {
       window.location.reload();
     }
