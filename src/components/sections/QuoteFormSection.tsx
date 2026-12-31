@@ -198,7 +198,7 @@ export default function QuoteFormSection({
 
                 <div>
                   <label htmlFor="quote-bill" className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
-                    Consum Lunar Mediu
+                    Consum Lunar Mediu *
                   </label>
                   <select
                     id="quote-bill"
